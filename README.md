@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Employee Management System
 
-## Getting Started
+A modern, scalable web application for municipalities to manage employees, licenses, and digital records.
 
-First, run the development server:
+## Tech Stack
+
+- **Frontend**: Next.js (App Router) with TypeScript
+- **Styling**: Tailwind CSS
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
+- **Deployment**: Vercel
+
+## Features
+
+- Multi-tenant system (organizations)
+- User authentication with Supabase Auth
+- Employee CRUD operations
+- License request and approval system
+- Document upload and management
+- Row Level Security (RLS) for data isolation
+
+## Setup Instructions
+
+### 1. Supabase Setup
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to Project Settings > API to get your URL and keys
+3. Update `.env.local` with your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+```
+
+### 2. Database Schema
+
+Run the SQL in `supabase/schema.sql` in your Supabase SQL Editor to create the tables and RLS policies.
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+├── dashboard/
+│   ├── employees/
+│   │   └── page.tsx          # Employees CRUD
+│   ├── layout.tsx            # Dashboard layout with sidebar
+│   └── page.tsx              # Dashboard home
+├── login/
+│   └── page.tsx              # Login page
+└── page.tsx                  # Root page (redirects to login/dashboard)
 
-## Learn More
+actions/
+├── auth.ts                   # Authentication actions
+└── employees.ts             # Employee CRUD actions
 
-To learn more about Next.js, take a look at the following resources:
+components/
+└── sidebar.tsx              # Navigation sidebar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+lib/
+├── supabase.ts              # Client-side Supabase client
+└── supabase-server.ts       # Server-side Supabase client
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+supabase/
+└── schema.sql               # Database schema and RLS policies
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy to Vercel by connecting your GitHub repository. Make sure to add the environment variables in Vercel's dashboard.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security
+
+- Row Level Security (RLS) ensures users can only access data from their organization
+- Server Actions handle all business logic server-side
+- Sensitive operations are never exposed to the client
+
+## License
+
+This project is licensed under the MIT License.
